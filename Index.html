@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>My New Store</title>
+  <style>
+    :root{
+      --brand:#0b68d3;
+      --bg:#fafafa;
+      --card:#fff;
+      --muted:#666;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    body{margin:0;background:var(--bg);color:#111}
+    header{background:var(--brand);padding:20px;color:#fff;text-align:center}
+    header .brand{font-size:1.5rem;font-weight:bold;}
+    .container{max-width:1000px;margin:20px auto;padding:0 10px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+    .card{background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+    .card img{width:100%;height:auto}
+    .card .info{padding:12px}
+    .card .title{font-weight:600;margin:0 0 8px}
+    .card .price{color:var(--brand);font-weight:bold}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">My New Store</div>
+  </header>
+  <main class="container">
+    <div class="grid" id="products"></div>
+  </main>
+
+  <script>
+    const products = [
+      { title: "Item 1", price: "$39.00", img: "https://via.placeholder.com/400?text=Item+1" },
+      { title: "Item 2", price: "$55.00", img: "https://via.placeholder.com/400?text=Item+2" },
+      { title: "Item 3", price: "$22.00", img: "https://via.placeholder.com/400?text=Item+3" },
+      { title: "Item 4", price: "$75.00", img: "https://via.placeholder.com/400?text=Item+4" },
+      { title: "Item 5", price: "$18.00", img: "https://via.placeholder.com/400?text=Item+5" },
+      { title: "Item 6", price: "$129.00", img: "https://via.placeholder.com/400?text=Item+6" }
+    ];
+
+    const container = document.getElementById('products');
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.title}">
+        <div class="info">
+          <div class="title">${p.title}</div>
+          <div class="price">${p.price}</div>
+        </div>`;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
